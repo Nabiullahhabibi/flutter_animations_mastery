@@ -5,7 +5,7 @@ class ShimmerColorSplash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF0A0A0A),
+      backgroundColor: Color.fromRGBO(17, 9, 9, 1),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -20,7 +20,7 @@ class ShimmerColorSplash extends StatelessWidget {
               ),
             ),
             SizedBox(height: 60),
-            
+
             // Demo buttons with different configurations
             ShimmerColorSplashButton(
               onPressed: () => print('Button 1 pressed'),
@@ -44,9 +44,9 @@ class ShimmerColorSplash extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             SizedBox(height: 30),
-            
+
             ShimmerColorSplashButton(
               onPressed: () => print('Button 2 pressed'),
               buttonSize: Size(80, 80),
@@ -63,9 +63,9 @@ class ShimmerColorSplash extends StatelessWidget {
               ],
               child: Icon(Icons.favorite, color: Colors.white, size: 24),
             ),
-            
+
             SizedBox(height: 30),
-            
+
             ShimmerColorSplashButton(
               onPressed: () => print('Button 3 pressed'),
               buttonSize: Size(140, 50),
@@ -99,37 +99,37 @@ class ShimmerColorSplash extends StatelessWidget {
 class ShimmerColorSplashButton extends StatefulWidget {
   /// Callback function when button is pressed
   final VoidCallback? onPressed;
-  
+
   /// Child widget to display inside the button
   final Widget child;
-  
+
   /// Size of the button (default: 200x60)
   final Size buttonSize;
-  
+
   /// Border radius of the button (default: 30)
   final double borderRadius;
-  
+
   /// List of colors for the shimmer waves (default: rainbow colors)
   final List<Color> splashColors;
-  
+
   /// Duration of the splash animation (default: 1500ms)
   final Duration splashDuration;
-  
+
   /// Number of waves to create (default: 8)
   final int waveCount;
-  
+
   /// Intensity of the splash effect (default: 1.0)
   final double splashIntensity;
-  
+
   /// Background color of the button (default: transparent with white border)
   final Color backgroundColor;
-  
+
   /// Border color of the button (default: white30)
   final Color borderColor;
-  
+
   /// Glow intensity around the button (default: 1.0)
   final double glowIntensity;
-  
+
   /// Enable/disable haptic feedback (default: true)
   final bool enableHapticFeedback;
 
@@ -159,67 +159,55 @@ class ShimmerColorSplashButton extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _ShimmerColorSplashButtonState createState() => _ShimmerColorSplashButtonState();
+  _ShimmerColorSplashButtonState createState() =>
+      _ShimmerColorSplashButtonState();
 }
 
 class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
     with TickerProviderStateMixin {
-  
   late AnimationController _splashController;
   late AnimationController _buttonController;
   late AnimationController _glowController;
-  
+
   late Animation<double> _splashAnimation;
   late Animation<double> _buttonScaleAnimation;
   late Animation<double> _glowAnimation;
-  
+
   List<ShimmerWave> _waves = [];
   bool _isPressed = false;
 
   @override
   void initState() {
     super.initState();
-    
+
     // Initialize animation controllers
     _splashController = AnimationController(
       duration: widget.splashDuration,
       vsync: this,
     );
-    
+
     _buttonController = AnimationController(
       duration: Duration(milliseconds: 200),
       vsync: this,
     );
-    
+
     _glowController = AnimationController(
       duration: Duration(milliseconds: 800),
       vsync: this,
     );
 
     // Initialize animations
-    _splashAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _splashController,
-      curve: Curves.easeOutQuart,
-    ));
+    _splashAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _splashController, curve: Curves.easeOutQuart),
+    );
 
-    _buttonScaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: 0.95,
-    ).animate(CurvedAnimation(
-      parent: _buttonController,
-      curve: Curves.easeInOut,
-    ));
+    _buttonScaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _buttonController, curve: Curves.easeInOut),
+    );
 
-    _glowAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _glowController,
-      curve: Curves.easeInOut,
-    ));
+    _glowAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _glowController, curve: Curves.easeInOut),
+    );
 
     // Listen to splash animation to update waves
     _splashAnimation.addListener(() {
@@ -243,25 +231,30 @@ class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
   void _createWaves() {
     _waves.clear();
     final random = math.Random();
-    
+
     for (int i = 0; i < widget.waveCount; i++) {
       final angle = (2 * math.pi / widget.waveCount) * i;
       final colorIndex = i % widget.splashColors.length;
       final delay = random.nextDouble() * 0.3; // Random delay up to 300ms
-      
-      _waves.add(ShimmerWave(
-        angle: angle,
-        color: widget.splashColors[colorIndex],
-        delay: delay,
-        intensity: widget.splashIntensity,
-      ));
+
+      _waves.add(
+        ShimmerWave(
+          angle: angle,
+          color: widget.splashColors[colorIndex],
+          delay: delay,
+          intensity: widget.splashIntensity,
+        ),
+      );
     }
   }
 
   /// Updates wave positions based on animation progress
   void _updateWaves() {
     for (var wave in _waves) {
-      final adjustedProgress = math.max(0.0, _splashAnimation.value - wave.delay);
+      final adjustedProgress = math.max(
+        0.0,
+        _splashAnimation.value - wave.delay,
+      );
       wave.updatePosition(adjustedProgress);
     }
   }
@@ -319,15 +312,24 @@ class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
                 children: [
                   // Glow effect
                   Container(
-                    width: widget.buttonSize.width + (20 * widget.glowIntensity * _glowAnimation.value),
-                    height: widget.buttonSize.height + (10 * widget.glowIntensity * _glowAnimation.value),
+                    width:
+                        widget.buttonSize.width +
+                        (20 * widget.glowIntensity * _glowAnimation.value),
+                    height:
+                        widget.buttonSize.height +
+                        (10 * widget.glowIntensity * _glowAnimation.value),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(widget.borderRadius + 10),
+                      borderRadius: BorderRadius.circular(
+                        widget.borderRadius + 10,
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: widget.splashColors.first.withOpacity(0.3 * _glowAnimation.value),
+                          color: widget.splashColors.first.withOpacity(
+                            0.3 * _glowAnimation.value,
+                          ),
                           blurRadius: 20 * widget.glowIntensity,
-                          spreadRadius: 5 * widget.glowIntensity * _glowAnimation.value,
+                          spreadRadius:
+                              5 * widget.glowIntensity * _glowAnimation.value,
                         ),
                       ],
                     ),
@@ -344,10 +346,7 @@ class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
                     decoration: BoxDecoration(
                       color: widget.backgroundColor,
                       borderRadius: BorderRadius.circular(widget.borderRadius),
-                      border: Border.all(
-                        color: widget.borderColor,
-                        width: 1,
-                      ),
+                      border: Border.all(color: widget.borderColor, width: 1),
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -358,9 +357,7 @@ class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
                         ],
                       ),
                     ),
-                    child: Center(
-                      child: widget.child,
-                    ),
+                    child: Center(child: widget.child),
                   ),
                 ],
               ),
@@ -375,7 +372,8 @@ class _ShimmerColorSplashButtonState extends State<ShimmerColorSplashButton>
   Widget _buildWave(ShimmerWave wave) {
     if (wave.progress <= 0) return SizedBox.shrink();
 
-    final maxRadius = math.max(widget.buttonSize.width, widget.buttonSize.height) * 3;
+    final maxRadius =
+        math.max(widget.buttonSize.width, widget.buttonSize.height) * 3;
     final currentRadius = maxRadius * wave.progress;
     final opacity = (1.0 - wave.progress) * 0.8;
 
@@ -408,7 +406,7 @@ class ShimmerWave {
   final Color color;
   final double delay;
   final double intensity;
-  
+
   double progress = 0.0;
   double x = 0.0;
   double y = 0.0;
@@ -423,7 +421,7 @@ class ShimmerWave {
   /// Updates wave position based on animation progress
   void updatePosition(double animationProgress) {
     progress = math.min(1.0, animationProgress * intensity);
-    
+
     if (progress > 0) {
       final distance = 150 * progress * intensity;
       x = math.cos(angle) * distance;
@@ -436,11 +434,9 @@ class ShimmerWave {
 class ShimmerGradientPainter extends CustomPainter {
   final Animation<double> animation;
   final List<Color> colors;
-  
-  ShimmerGradientPainter({
-    required this.animation,
-    required this.colors,
-  }) : super(repaint: animation);
+
+  ShimmerGradientPainter({required this.animation, required this.colors})
+    : super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -460,7 +456,7 @@ class ShimmerGradientPainter extends CustomPainter {
       Rect.fromLTWH(0, 0, size.width, size.height),
       Radius.circular(30),
     );
-    
+
     canvas.drawRRect(rect, paint);
   }
 
